@@ -72,3 +72,22 @@ describe("Additional coverage", () => {
     assert.equal(parseDataURL("https://example.com/"), null);
   });
 });
+
+describe("base64 flag matching time", () => {
+  it("should not take quadratic time on a long MIME type without a base64 suffix", () => {
+    const longMimeType = "a".repeat(100000);
+    const start = performance.now();
+    const result = parseDataURL(`data:${longMimeType},x`);
+    const elapsed = performance.now() - start;
+    assert.notEqual(result, null);
+    assert.equal(result.body.length, 1);
+    assert.ok(elapsed < 1000, `parsing took ${elapsed} ms`);
+  });
+
+  it("should still detect a base64 suffix on a long MIME type", () => {
+    const parsed = parseDataURL(`data:text/plain;name=${"a".repeat(100000)};BASE64,aGk=`);
+    assert.equal(parsed.mimeType.essence, "text/plain");
+    assert.equal(parsed.mimeType.parameters.get("name"), "a".repeat(100000));
+    assert.deepEqual(parsed.body, new Uint8Array([104, 105]));
+  });
+});
