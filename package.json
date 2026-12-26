@@ -33,7 +33,7 @@
     "coverage": "c8 node --test"
   },
   "dependencies": {
-    "whatwg-mimetype": "^6.0.0",
+    "whatwg-mimetype": "^7.0.0",
     "whatwg-url": "^17.3.2"
   },
   "devDependencies": {
