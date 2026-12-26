@@ -1,6 +1,6 @@
 {
   "name": "data-urls",
-  "version": "9.0.0",
+  "version": "9.0.1",
   "description": "Parses data: URLs",
   "keywords": [
     "data uri",
